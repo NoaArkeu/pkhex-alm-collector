@@ -3,10 +3,17 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);external/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="PKHeX.Core" Version="*" />
-    <PackageReference Include="PKHeX.Core.AutoMod" Version="*" />
+    <ProjectReference Include="external\PKHeX-Plugins\PKHeX.Core.AutoMod\PKHeX.Core.AutoMod.csproj" Condition="Exists('external\PKHeX-Plugins\PKHeX.Core.AutoMod\PKHeX.Core.AutoMod.csproj')" />
   </ItemGroup>
+
+  <!-- 自动拉取 2026 活跃维护版 PKHeX.Core.AutoMod 源码（因为该库不发布在 nuget.org 上） -->
+  <Target Name="EnsureAutoModSource" BeforeTargets="Restore">
+    <Exec Command="git clone --depth 1 https://github.com/santacrab2/PKHeX-Plugins.git external/PKHeX-Plugins" Condition="!Exists('external/PKHeX-Plugins/PKHeX.Core.AutoMod/PKHeX.Core.AutoMod.csproj')" />
+    <Exec Command="dotnet restore external/PKHeX-Plugins/PKHeX.Core.AutoMod/PKHeX.Core.AutoMod.csproj" Condition="Exists('external/PKHeX-Plugins/PKHeX.Core.AutoMod/PKHeX.Core.AutoMod.csproj')" />
+  </Target>
 </Project>

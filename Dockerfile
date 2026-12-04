@@ -1,5 +1,6 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
+RUN git clone --depth 1 https://github.com/santacrab2/PKHeX-Plugins.git external/PKHeX-Plugins
 COPY PkGenerator.csproj .
 RUN dotnet restore
 COPY . .
